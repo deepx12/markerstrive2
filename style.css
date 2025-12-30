@@ -1,0 +1,348 @@
+:root {
+  --primary-bg: #050505;
+  --secondary-bg: #0a0a0a;
+  --accent-color: #007bff;
+  --text-main: #ffffff;
+  --text-muted: #a0a0a0;
+  --font-main: 'Inter', system-ui, -apple-system, sans-serif;
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  --nuclear-accent: #fbc02d;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--primary-bg);
+  color: var(--text-main);
+  font-family: var(--font-main);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.02em;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* Glassmorphism Utility */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+}
+
+/* Navbar */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 2rem 0;
+  z-index: 1000;
+  transition: var(--transition-smooth);
+}
+
+nav .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo img {
+  height: 100px;
+  /* Increased from 60px for better visibility as requested */
+  width: auto;
+  display: block;
+  transition: var(--transition-smooth);
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--text-main);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: capitalize;
+  letter-spacing: 0.02em;
+  padding: 0.6rem 1.2rem;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  backdrop-filter: blur(4px);
+  border-radius: 8px;
+  transition: var(--transition-smooth);
+}
+
+.nav-links a:hover {
+  background: var(--glass-bg);
+  border-color: var(--glass-border);
+}
+
+/* Hero Section */
+.hero {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('/assets/hero_bg.png');
+  background-size: cover;
+  background-position: center;
+}
+
+#hero-canvas-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.secondary-hero {
+  height: 60vh;
+  background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.5)), url('/assets/nuclear.png');
+  background-size: cover;
+  background-position: center;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+}
+
+.hero h1 {
+  font-size: 5.5rem;
+  line-height: 1.1;
+  margin-bottom: 2rem;
+  text-transform: none;
+  font-weight: 700;
+}
+
+.hero p {
+  font-size: 1.5rem;
+  color: var(--text-main);
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.hero .sub-p {
+  font-size: 2.5rem;
+  color: var(--text-main);
+  margin-bottom: 0;
+  font-weight: 700;
+}
+
+/* Sections */
+.section {
+  padding: 8rem 0;
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.label {
+  display: inline-block;
+  color: var(--accent-color);
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  font-size: 0.8rem;
+}
+
+.section h2 {
+  font-size: 3rem;
+  margin-bottom: 1.5rem;
+}
+
+.section-image img {
+  width: 100%;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* Nuclear Page Special Styles */
+.nuclear-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--glass-border);
+  background: rgba(10, 10, 10, 0.95);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+}
+
+.nuclear-header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nuclear-brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.nuclear-brand-logo {
+  height: 50px;
+}
+
+.nuclear-brand-text {
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #fbdf39;
+  text-transform: uppercase;
+}
+
+.specialty-buttons {
+  display: flex;
+  gap: 1rem;
+}
+
+.specialty-btn {
+  background: #003380;
+  color: white;
+  padding: 0.8rem 1.8rem;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.specialty-btn:hover {
+  transform: scale(1.05) translateY(-2px);
+  background: #0044aa;
+  box-shadow: 0 10px 20px rgba(0, 51, 128, 0.4);
+}
+
+.nuclear-main-content {
+  padding-top: 10rem;
+  padding-bottom: 4rem;
+}
+
+.nuclear-intro {
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto 3rem auto;
+}
+
+.nuclear-intro h2 {
+  font-size: 3.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.nuclear-intro p {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+}
+
+/* Service Cards Refinement */
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  width: 100%;
+}
+
+.service-card {
+  padding: 3rem;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  text-align: left;
+  transition: var(--transition-smooth);
+}
+
+.service-card:hover {
+  transform: translateY(-15px);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: #fbdf39;
+}
+
+.card-icon {
+  width: 70px;
+  height: 70px;
+  background: #fbdf39;
+  color: #000;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2.5rem;
+}
+
+.card-icon svg {
+  width: 36px;
+  height: 36px;
+}
+
+.service-card h3 {
+  font-size: 1.6rem;
+  margin-bottom: 1.2rem;
+  color: var(--text-main);
+  font-weight: 700;
+}
+
+.service-card p {
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.section-image {
+  position: relative;
+  z-index: 1;
+  perspective: 1000px;
+  /* Enable 3D perspective */
+}
+
+.section-image img {
+  width: 100%;
+  border-radius: 20px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  padding: 1rem;
+  transition: transform 0.1s ease-out;
+  /* Smooth transition for tilt */
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+}
