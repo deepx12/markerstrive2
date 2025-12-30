@@ -135,7 +135,7 @@ nav .container {
 }
 
 .hero h1 {
-  font-size: 5.5rem;
+  font-size: clamp(2rem, 10vw, 5.5rem);
   line-height: 1.1;
   margin-bottom: 2rem;
   text-transform: none;
@@ -345,4 +345,149 @@ nav .container {
 .reveal {
   opacity: 0;
   transform: translateY(30px);
+}
+
+/* --- Mobile Responsive Steps --- */
+@media (max-width: 991px) {
+  .hero h1 {
+    font-size: 4rem;
+  }
+
+  .service-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 1.5rem;
+  }
+
+  nav {
+    position: relative;
+    /* Change from fixed to relative to avoid obscuring content */
+    padding: 1rem 0;
+    background: var(--secondary-bg);
+  }
+
+  nav .container {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .nav-links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+    width: 100%;
+  }
+
+  .nav-links a {
+    font-size: 0.75rem;
+    padding: 0.6rem;
+    text-align: center;
+    width: 100%;
+    margin-right: 0;
+  }
+
+  .logo img {
+    height: 50px;
+  }
+
+  .hero {
+    height: auto;
+    min-height: 80vh;
+    padding: 6rem 0;
+  }
+
+  .hero h1 {
+    font-size: 2.2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero p {
+    font-size: 1rem;
+  }
+
+  .hero .sub-p {
+    font-size: 1.5rem;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .section {
+    padding: 4rem 0;
+  }
+
+  .section h2 {
+    font-size: 2rem;
+  }
+
+  /* Nuclear & Subpages */
+  .nuclear-header {
+    position: relative;
+    padding: 1rem 0;
+  }
+
+  .nuclear-header .container {
+    flex-direction: column;
+    gap: 1.5rem;
+    text-align: center;
+  }
+
+  .nuclear-brand {
+    justify-content: center;
+  }
+
+  .nuclear-brand-text {
+    font-size: 1.4rem;
+  }
+
+  .specialty-buttons {
+    display: grid;
+    grid-template-columns: 1fr;
+    width: 100%;
+    gap: 0.8rem;
+  }
+
+  .specialty-btn {
+    padding: 0.8rem;
+    font-size: 0.9rem;
+    width: 100%;
+    text-align: center;
+  }
+
+  .service-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .service-card {
+    padding: 1.5rem;
+  }
+
+  .nuclear-main-content {
+    padding-top: 2rem;
+    /* Reduced since header is no longer fixed */
+  }
+
+  .nuclear-intro h2 {
+    font-size: 2.2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero h1 {
+    font-size: 1.8rem;
+  }
+
+  .hero .sub-p {
+    font-size: 1.2rem;
+  }
+
+  .nav-links {
+    grid-template-columns: 1fr;
+  }
 }
